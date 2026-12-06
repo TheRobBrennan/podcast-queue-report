@@ -245,7 +245,8 @@ day:
 - **Dash windows** - for each `dash-start` to `dash-end` pair, what was
   listened to and how the queue and the behind figure moved.
 - **Quietest stretch** - the longest run of snapshots with nothing played,
-  when it is at least three hours.
+  when it is at least three hours and overlaps a Dash. Outside a Dash it is
+  usually sleep, so it is not reported.
 
 `make week` adds the roll-up (total, daily average, best day, queue and
 behind movement); the Sunday evening snapshot emails it. A "day" runs 4:00am

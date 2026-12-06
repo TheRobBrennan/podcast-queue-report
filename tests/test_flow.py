@@ -401,6 +401,17 @@ class StoryTests(unittest.TestCase):
         self.assertIn("Quiet stretch mid-Dash", text)
         self.assertNotIn("Nap time", text)
 
+    def test_a_quiet_stretch_outside_a_dash_is_not_reported(self):
+        history = [
+            snap("2026-12-03T06:00", "pulse", played_seconds=900, since_local_iso="2026-12-03T04:00"),
+            snap("2026-12-03T10:00", "pulse", played_seconds=0, since_local_iso="2026-12-03T06:00"),
+            snap("2026-12-03T11:00", "pulse", played_seconds=500, since_local_iso="2026-12-03T10:00"),
+        ]
+        s = flow.summarize_day(history, datetime.date(2026, 12, 3), NY)
+        text = " ".join(line for _, line in flow.highlights(s, NY))
+        self.assertNotIn("Quiet stretch", text)
+        self.assertNotIn("Nap time", text)
+
     def test_keycaps_spell_the_count(self):
         self.assertEqual(flow.keycaps(121), "1\ufe0f\u20e32\ufe0f\u20e31\ufe0f\u20e3")
 
