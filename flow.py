@@ -721,10 +721,11 @@ def highlights(s, tz=None):
         out.append(pace)
     if s["drought"] and s["drought"][0] >= 3 * 3600:
         span, x, y = s["drought"]
-        mid_dash = any(d["start"]["ts"] < y and d["end"]["ts"] > x for d in s["dashes"])
-        out.append(("🤫" if mid_dash else "😴", f"{'Quiet stretch mid-Dash' if mid_dash else 'Nap time'}: {dur_n(span)} with nothing played, "
-                          f"{local_dt({'ts': x}, tz).strftime('%-I:%M%p').lower()} to "
-                          f"{local_dt({'ts': y}, tz).strftime('%-I:%M%p').lower()}"))
+        # Only during a Dash are you known to be awake; otherwise a quiet stretch is usually sleep
+        if any(d["start"]["ts"] < y and d["end"]["ts"] > x for d in s["dashes"]):
+            out.append(("🤫", f"Quiet stretch mid-Dash: {dur_n(span)} with nothing played, "
+                              f"{local_dt({'ts': x}, tz).strftime('%-I:%M%p').lower()} to "
+                              f"{local_dt({'ts': y}, tz).strftime('%-I:%M%p').lower()}"))
     for icon, line in vs_lines(s, tz):
         out.append((icon, line))
     return out
